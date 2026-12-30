@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Travel Planner — sample data</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:0;background:#f4f6f8;color:#17202a}header{background:#14532d;color:#fff;padding:20px 28px}
+main{padding:20px 28px;max-width:1200px;margin:auto}.note{background:#fff7d6;border:1px solid #e5c84b;padding:10px;border-radius:8px}
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}.col{background:#e9eef2;border-radius:12px;padding:12px;min-height:260px}
+.card{background:#fff;border-radius:10px;padding:12px;margin:10px 0;box-shadow:0 1px 4px #0002}button{background:#14532d;color:#fff;border:0;border-radius:8px;padding:9px 14px;cursor:pointer}
+input,select{padding:9px;border:1px solid #bbb;border-radius:8px}.row{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.pending{border:2px dashed #d97706}
+@media(max-width:700px){.board{grid-template-columns:1fr}}
+</style></head><body>
+<header><h1>✈️ Travel Planner</h1><p>Sample trip: Alex &amp; Sam visit Port Aurora · Jun 10–14, 2027 (fictional)</p></header>
+<main>
+<p class="note"><b>Demo with sample data only.</b> Two travelers plan together: either person proposes a change, the other approves it before it joins the plan.</p>
+<div class="row"><label>I am <select id="who"><option>Alex</option><option>Sam</option></select></label>
+<input id="title" placeholder="New idea, e.g. Sunset boat tour" size="32"><button onclick="propose()">Propose card</button></div>
+<div id="pending"></div>
+<section class="board" id="board"></section>
+<h2>Day by day</h2><ul><li><b>Day 1</b> — Arrive, check in at Sample Hotel, harbour walk</li>
+<li><b>Day 2</b> — Old town market, lighthouse viewpoint</li><li><b>Day 3</b> — Day trip to fictional Cedar Bay</li></ul>
+<h2>Shared to-dos</h2><ul><li>☐ Book airport transfer</li><li>☐ Buy travel insurance</li><li>☐ Download offline maps</li></ul>
+</main>
+<script>
+let cards=[{t:"Harbour food market",c:"Ideas"},{t:"Lighthouse at sunset",c:"Ideas"},{t:"Sample Hotel (2 nights)",c:"Booked"},{t:"Train to Cedar Bay",c:"Planned"}];
+let proposal=null;
+function render(){const cols=["Ideas","Planned","Booked"];document.getElementById('board').innerHTML=cols.map(c=>
+`<div class="col"><h3>${c}</h3>${cards.filter(x=>x.c===c).map(x=>`<div class="card">${x.t}</div>`).join('')}</div>`).join('');
+document.getElementById('pending').innerHTML=proposal?`<div class="card pending">⏳ <b>${proposal.by}</b> proposed: “${proposal.t}” — waiting for the other traveler.
+<button onclick="approve()">Approve as other traveler</button> <button onclick="proposal=null;render()">Reject</button></div>`:'';}
+function propose(){const t=document.getElementById('title').value.trim();if(!t)return alert('Type an idea first');
+proposal={t,by:document.getElementById('who').value};render();}
+function approve(){cards.push({t:proposal.t,c:"Ideas"});proposal=null;render();}
+render();
+</script></body></html>
